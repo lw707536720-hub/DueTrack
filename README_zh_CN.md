@@ -102,14 +102,6 @@ npm install
 npm run dev
 ```
 
-## 设计文档
-
-- [产品需求文档](docs/DueTrack-PRD-v1.0.md)
-- [功能规格说明](docs/DueTrack-FSD-v1.0.md)
-- [页面与交互设计](docs/DueTrack-PDD-v1.0.md)
-- [软件设计说明](docs/DueTrack-SDD-v1.0.md)
-- [UI 风格演示](demo/README.md)
-
 ## 贡献约定
 
 - 源码注释、Javadoc、TODO 和提交信息一律使用英文。

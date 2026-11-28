@@ -102,14 +102,6 @@ npm install
 npm run dev
 ```
 
-## Documentation
-
-- [Product requirements](docs/DueTrack-PRD-v1.0.md)
-- [Functional specification](docs/DueTrack-FSD-v1.0.md)
-- [Page and interaction design](docs/DueTrack-PDD-v1.0.md)
-- [Software design](docs/DueTrack-SDD-v1.0.md)
-- [UI style demo](demo/README.md)
-
 ## Contribution conventions
 
 - Source comments, Javadoc, TODOs and commit messages are written in English.

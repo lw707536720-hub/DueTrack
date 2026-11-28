@@ -30,3 +30,8 @@ data/
 logs/
 *.log
 .run/
+
+# Local-only documents and UI demo
+demo/
+docs/*.md
+docs/shaping/
