@@ -4,6 +4,26 @@ DueTrack manages due items with clear owners, reminders and an audit trail. It c
 
 [中文文档](README_zh_CN.md)
 
+## Screenshots
+
+Captured from a local development run with sample data. For the Chinese UI, see [README_zh_CN.md](README_zh_CN.md).
+
+### Sign in
+
+![Sign in](docs/screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Item calendar
+
+![Item calendar](docs/screenshots/calendar.png)
+
+### Item detail
+
+![Item detail](docs/screenshots/item-detail.png)
+
 ## Features
 
 - Item records, recurrence schedules, reminders, notifications and responsibility handovers

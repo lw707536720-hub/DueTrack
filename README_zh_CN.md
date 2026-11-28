@@ -4,6 +4,26 @@ DueTrack 用于管理有负责人、有提醒、有留痕的到期事项。项�
 
 [English README](README.md)
 
+## 界面预览
+
+以下截图来自本地开发环境的示例数据。
+
+### 登录
+
+![登录](docs/screenshots/login-zh.png)
+
+### 工作台
+
+![工作台](docs/screenshots/dashboard-zh.png)
+
+### 事项日历
+
+![事项日历](docs/screenshots/calendar-zh.png)
+
+### 全部事项
+
+![全部事项](docs/screenshots/items-zh.png)
+
 ## 功能特性
 
 - 事项台账、周期事项、提醒、通知与责任移交
