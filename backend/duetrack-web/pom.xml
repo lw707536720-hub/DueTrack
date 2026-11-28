@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.duetrack</groupId>
+        <artifactId>duetrack-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>duetrack-web</artifactId>
+    <name>DueTrack Web</name>
+    <description>The only externally exposed module: all REST controllers, the Spring Boot
+        application entry point, configuration and Flyway migrations.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-platform</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-scheduler</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-workspace</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-department</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-member</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-auth</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-item</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-recurrence</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-reminder</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-notification</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-activity</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-handover</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-attachment</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-io</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.duetrack</groupId>
+            <artifactId>duetrack-service-report</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Outbound SMTP. The configuration lives in the database, so the Spring Boot
+             mail auto-configuration is deliberately not used. -->
+        <dependency>
+            <groupId>jakarta.mail</groupId>
+            <artifactId>jakarta.mail-api</artifactId>
+            <version>2.1.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>jakarta.mail</artifactId>
+            <version>2.0.3</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-api</artifactId>
+            <version>2.1.4</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- repackage is bound to the package phase; a plain compile never runs it. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

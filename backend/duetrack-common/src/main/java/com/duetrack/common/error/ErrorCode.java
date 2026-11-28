@@ -1,0 +1,30 @@
+package com.duetrack.common.error;
+
+/** Stable machine-readable error codes. Human readable text always comes from i18n keys. */
+public enum ErrorCode {
+    OK("OK"),
+    AUTH_INVALID_CREDENTIALS("AUTH_INVALID_CREDENTIALS"),
+    AUTH_ACCOUNT_LOCKED("AUTH_ACCOUNT_LOCKED"),
+    AUTH_CSRF_FAILED("AUTH_CSRF_FAILED"),
+    PERM_DENIED("PERM_DENIED"),
+    TENANT_WORKSPACE_MISMATCH("TENANT_WORKSPACE_MISMATCH"),
+    VALIDATION_FAILED("VALIDATION_FAILED"),
+    ITEM_STATE_ILLEGAL_TRANSITION("ITEM_STATE_ILLEGAL_TRANSITION"),
+    REMINDER_DUPLICATE_KEY("REMINDER_DUPLICATE_KEY"),
+    STORAGE_MIME_NOT_ALLOWED("STORAGE_MIME_NOT_ALLOWED"),
+    MAIL_NOT_CONFIGURED("MAIL_NOT_CONFIGURED"),
+    MAIL_SECRET_MISSING("MAIL_SECRET_MISSING"),
+    MAIL_SEND_FAILED("MAIL_SEND_FAILED"),
+    SYSTEM_RATE_LIMITED("SYSTEM_RATE_LIMITED"),
+    SYSTEM_INTERNAL_ERROR("SYSTEM_INTERNAL_ERROR");
+
+    private final String code;
+
+    ErrorCode(String code) {
+        this.code = code;
+    }
+
+    public String code() {
+        return code;
+    }
+}

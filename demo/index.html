@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DueTrack — UI Style Demo</title>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body data-style="a">
+<div class="style-index">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+      <h1 data-i18n="demo.title">DueTrack — UI style demo</h1>
+      <p class="lead" data-i18n="demo.subtitle">Three genuinely different product shells — a neutral SaaS workspace with light/dark themes, a Material workspace and a classic enterprise console.</p>
+    </div>
+    <label class="lang-picker">
+      <span data-i18n="ui.language">Language</span>
+      <select class="select lang-select" id="lang-select" data-lang-select></select>
+    </label>
+  </div>
+
+  <div class="style-cards">
+    <div class="style-card">
+      <div class="preview" style="background:#ffffff;border-color:#e5e7eb;border-radius:7px">
+        <div class="l" style="background:#f1f3f7"></div>
+        <div class="l short" style="background:#f1f3f7"></div>
+        <div class="b" style="background:#4f46e5;border-radius:4px"></div>
+        <div class="l" style="background:#eef2ff"></div>
+      </div>
+      <h2 data-i18n="demo.a">Neutral SaaS + Dark</h2>
+      <p data-i18n="demo.aDesc">Linear / GitHub — left sidebar, restrained cards and an in-page Light / Dark / System theme switch.</p>
+      <a class="btn primary" href="style-a-neutral.html" data-i18n="demo.open">Open demo</a>
+    </div>
+
+    <div class="style-card">
+      <div class="preview" style="background:#f6f8fc;border-color:#e3e8f0;border-radius:12px;box-shadow:0 1px 3px rgba(26,34,51,.09)">
+        <div class="l" style="background:#e8edf5;border-radius:6px"></div>
+        <div class="l short" style="background:#e8edf5;border-radius:6px"></div>
+        <div class="b" style="background:#1a73e8;border-radius:99px"></div>
+        <div class="l" style="background:#ffffff;border-radius:6px"></div>
+      </div>
+      <h2 data-i18n="demo.b">Material Workspace</h2>
+      <p data-i18n="demo.bDesc">Material Design / MUI — top app bar, slide-out navigation drawer, FAB, DataGrid and layered cards.</p>
+      <a class="btn primary" href="style-b-material.html" data-i18n="demo.open">Open demo</a>
+    </div>
+
+    <div class="style-card">
+      <div class="preview" style="background:#ffffff;border-color:#b9c4d2;border-radius:3px">
+        <div class="l" style="background:#0b5cd5;height:6px"></div>
+        <div class="l short" style="background:#d8dfe8"></div>
+        <div class="b" style="background:#0b5cd5;border-radius:2px"></div>
+        <div class="l" style="background:#f4f6f9"></div>
+      </div>
+      <h2 data-i18n="demo.c">Enterprise Console</h2>
+      <p data-i18n="demo.cDesc">vue-element-admin / RuoYi — left three-level sidebar, Navbar with breadcrumb and page tabs, search form + ProTable-style grid and pagination.</p>
+      <a class="btn primary" href="style-c-darkops.html" data-i18n="demo.open">Open demo</a>
+    </div>
+  </div>
+
+  <div style="margin-top:26px" class="section-title" data-i18n="demo.features">What is included</div>
+  <div class="feature-list">
+    <div class="feature" data-i18n="ui.bilingual">2 available locales: English + 简体中文</div>
+    <div class="feature" data-i18n="ui.themeSwitch">In-page Light / Dark / System switching</div>
+    <div class="feature" data-i18n="ui.multiLevelMenu">3-level collapsible navigation</div>
+    <div class="feature" data-i18n="ui.localeReady">Dropdown language registry — 11 more locales planned</div>
+    <div class="feature" data-i18n="ui.bothViews">Desktop + Mobile Web</div>
+    <div class="feature" data-i18n="ui.zeroDep">Zero dependencies / no CDN</div>
+    <div class="feature" data-i18n="ui.demoNote">Static UI demo — no backend, no database, no real files.</div>
+  </div>
+  <p class="language-note" id="language-note"></p>
+  <p class="footer-note" data-i18n="demo.note">All data is fictional and sample-only. No network requests, no CDN, no build step.</p>
+</div>
+<script src="assets/i18n.js"></script>
+<script>
+(function () {
+  var lang = localStorage.getItem('dt.lang') || 'en';
+  var sel = document.getElementById('lang-select');
+  function t(k) { return (window.DT_I18N[lang] && window.DT_I18N[lang][k]) || window.DT_I18N.en[k] || k; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function buildSelect() {
+    var html = (window.DT_LOCALES || []).map(function (l) {
+      var text = l.native + (l.native !== l.label ? ' · ' + l.label : '');
+      return '<option value="' + esc(l.code) + '">' + esc(text) + '</option>';
+    }).join('');
+    var planned = window.DT_PLANNED_LOCALES || [];
+    if (planned.length) {
+      html += '<optgroup label="' + esc(t('ui.plannedLanguages')) + '">' + planned.map(function (l) {
+        return '<option value="' + esc(l.code) + '" disabled>' + esc(l.native) + ' · ' + esc(l.label) + '</option>';
+      }).join('') + '</optgroup>';
+    }
+    sel.innerHTML = html;
+  }
+  function paint() {
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    buildSelect();
+    sel.value = lang;
+    var planned = window.DT_PLANNED_LOCALES || [];
+    document.getElementById('language-note').textContent = t('ui.languageNote') + ' ' + t('ui.languageHint') + ' ' +
+      t('ui.plannedLanguages') + ': ' + planned.map(function (l) { return l.native; }).join(', ') + '.';
+  }
+  sel.addEventListener('change', function () {
+    lang = sel.value;
+    localStorage.setItem('dt.lang', lang);
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

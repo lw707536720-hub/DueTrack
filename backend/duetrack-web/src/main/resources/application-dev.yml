@@ -1,0 +1,6 @@
+# Development profile: Spring Session stays in the servlet container so the backend can start
+# without Redis. Production must use the redis profile (SESSION_STORE=redis + Redis running).
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.session.SessionAutoConfiguration
